@@ -8,10 +8,10 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6 class="fw-bold mb-3">Datos del solicitante</h6>
-                <p><strong>Nombre:</strong> {{ $adopcion->user->name }}</p>
-                <p><strong>Email:</strong> {{ $adopcion->user->email }}</p>
-                <p><strong>Teléfono:</strong> {{ $adopcion->user->telefono ?? '—' }}</p>
-                <p><strong>Dirección:</strong> {{ $adopcion->user->direccion ?? '—' }}</p>
+                <p><strong>Nombre:</strong> {{ $adopcion->user?->name ?? 'Usuario no disponible' }}</p>
+                <p><strong>Email:</strong> {{ $adopcion->user?->email ?? '---' }}</p>
+                <p><strong>Teléfono:</strong> {{ $adopcion->user?->telefono ?? '---' }}</p>
+                <p><strong>Dirección:</strong> {{ $adopcion->user?->direccion ?? '---' }}</p>
             </div>
         </div>
     </div>
@@ -19,9 +19,9 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h6 class="fw-bold mb-3">Mascota solicitada</h6>
-                <p><strong>Nombre:</strong> {{ $adopcion->mascota->nombre }}</p>
-                <p><strong>Especie:</strong> {{ ucfirst($adopcion->mascota->especie) }}</p>
-                <p><strong>Edad:</strong> {{ ucfirst($adopcion->mascota->edad) }}</p>
+                <p><strong>Nombre:</strong> {{ $adopcion->mascota?->nombre ?? 'Mascota no disponible' }}</p>
+                <p><strong>Especie:</strong> {{ $adopcion->mascota?->especie ? ucfirst($adopcion->mascota->especie) : '---' }}</p>
+                <p><strong>Edad:</strong> {{ $adopcion->mascota?->edad ? ucfirst($adopcion->mascota->edad) : '---' }}</p>
             </div>
         </div>
     </div>
@@ -51,7 +51,7 @@
 <div class="card shadow-sm mt-4" style="max-width:500px">
     <div class="card-body">
         <h6 class="fw-bold mb-3">Actualizar estado</h6>
-        <form action="{{ route('admin.adopciones.update', $adopcion) }}" method="POST">
+        <form action="{{ route('admin.adopciones.update', $adopcion->id) }}" method="POST">
             @csrf @method('PUT')
             <div class="mb-3">
                 <label class="form-label">Estado</label>

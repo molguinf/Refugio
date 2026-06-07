@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class HistorialMascota extends Model
 {
+    protected $table = 'historial_mascotas';
+
     protected $fillable = [
         'mascota_id', 'user_id', 'tipo', 'titulo', 'descripcion', 'fecha',
     ];

@@ -19,8 +19,8 @@
                 @forelse($adopciones as $a)
                 <tr>
                     <td class="text-muted small">{{ $a->id }}</td>
-                    <td>{{ $a->user->name ?? '—' }}</td>
-                    <td class="fw-semibold">{{ $a->mascota->nombre ?? '—' }}</td>
+                    <td>{{ $a->user?->name ?? '---' }}</td>
+                    <td class="fw-semibold">{{ $a->mascota?->nombre ?? '---' }}</td>
                     <td>
                         <span class="badge bg-{{ $a->estado === 'pendiente' ? 'warning text-dark' : ($a->estado === 'aprobada' ? 'success' : ($a->estado === 'rechazada' ? 'danger' : 'secondary')) }}">
                             {{ ucfirst($a->estado) }}
@@ -28,11 +28,11 @@
                     </td>
                     <td class="text-muted small">{{ $a->created_at->format('d/m/Y') }}</td>
                     <td>
-                        <a href="{{ route('admin.adopciones.show', $a) }}" class="btn btn-sm btn-outline-info me-1">
+                        <a href="{{ route('admin.adopciones.show', $a->id) }}" class="btn btn-sm btn-outline-info me-1">
                             <i class="bi bi-eye"></i>
                         </a>
                         @if($a->estado === 'pendiente')
-                        <a href="{{ route('admin.adopciones.edit', $a) }}" class="btn btn-sm btn-outline-warning">
+                        <a href="{{ route('admin.adopciones.edit', $a->id) }}" class="btn btn-sm btn-outline-warning">
                             <i class="bi bi-pencil"></i>
                         </a>
                         @endif

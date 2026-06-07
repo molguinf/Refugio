@@ -40,9 +40,9 @@
                     <td class="fw-semibold text-success">Bs. {{ number_format($d->monto, 2) }}</td>
                     <td>{{ ucfirst($d->tipo) }}</td>
                     <td>{{ ucfirst($d->metodo_pago) }}</td>
-                    <td class="text-muted small">{{ $d->created_at->format('d/m/Y') }}</td>
+                    <td class="text-muted small">{{ $d->created_at?->format('d/m/Y') ?? '---' }}</td>
                     <td>
-                        <a href="{{ route('admin.donaciones.show', $d) }}" class="btn btn-sm btn-outline-info">
+                        <a href="{{ route('admin.donaciones.show', $d->id) }}" class="btn btn-sm btn-outline-info">
                             <i class="bi bi-eye"></i>
                         </a>
                     </td>

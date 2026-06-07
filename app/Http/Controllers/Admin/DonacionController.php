@@ -38,18 +38,22 @@ class DonacionController extends Controller
         return redirect()->route('admin.donaciones.index')->with('success', 'Donación registrada.');
     }
 
-    public function show(Donacion $donacion)
+    public function show($donacion)
     {
+        $donacion = Donacion::with('user')->findOrFail($donacion);
         return view('admin.donaciones.show', compact('donacion'));
     }
 
-    public function edit(Donacion $donacion)
+    public function edit($donacion)
     {
+        $donacion = Donacion::with('user')->findOrFail($donacion);
         return view('admin.donaciones.edit', compact('donacion'));
     }
 
-    public function update(Request $request, Donacion $donacion)
+    public function update(Request $request, $donacion)
     {
+        $donacion = Donacion::findOrFail($donacion);
+
         $validated = $request->validate([
             'monto' => 'required|numeric|min:1',
             'tipo' => 'required|in:monetaria,especie',
@@ -65,8 +69,9 @@ class DonacionController extends Controller
         return redirect()->route('admin.donaciones.index')->with('success', 'Donación actualizada.');
     }
 
-    public function destroy(Donacion $donacion)
+    public function destroy($donacion)
     {
+        $donacion = Donacion::findOrFail($donacion);
         $donacion->delete();
         return redirect()->route('admin.donaciones.index')->with('success', 'Donación eliminada.');
     }
