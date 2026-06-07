@@ -5,9 +5,9 @@
 @section('content')
 <div class="card shadow-sm" style="max-width:500px">
     <div class="card-body">
-        <p><strong>Mascota:</strong> {{ $adopcion->mascota->nombre }}</p>
-        <p><strong>Solicitante:</strong> {{ $adopcion->user->name }}</p>
-        <form action="{{ route('admin.adopciones.update', $adopcion) }}" method="POST">
+        <p><strong>Mascota:</strong> {{ $adopcion->mascota?->nombre ?? 'Mascota no disponible' }}</p>
+        <p><strong>Solicitante:</strong> {{ $adopcion->user?->name ?? 'Usuario no disponible' }}</p>
+        <form action="{{ route('admin.adopciones.update', $adopcion->id) }}" method="POST">
             @csrf @method('PUT')
             <div class="mb-3">
                 <label class="form-label">Estado</label>

@@ -24,8 +24,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:ad
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('mascotas', Admin\MascotaController::class);
-    Route::resource('adopciones', Admin\AdopcionController::class);
-    Route::resource('donaciones', Admin\DonacionController::class);
+    Route::resource('adopciones', Admin\AdopcionController::class)
+        ->parameters(['adopciones' => 'adopcion']);
+    Route::resource('donaciones', Admin\DonacionController::class)
+        ->parameters(['donaciones' => 'donacion']);
     Route::resource('eventos', Admin\EventoController::class);
 
     // Solo admin

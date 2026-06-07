@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Donacion extends Model
 {
+    protected $table = 'donaciones';
+
     protected $fillable = [
         'user_id', 'monto', 'tipo', 'descripcion', 'anonima',
         'nombre_donante', 'metodo_pago', 'comprobante',

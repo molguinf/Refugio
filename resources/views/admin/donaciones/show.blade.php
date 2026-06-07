@@ -15,7 +15,7 @@
         <p><strong>Tipo:</strong> {{ ucfirst($donacion->tipo) }}</p>
         <p><strong>Método:</strong> {{ ucfirst($donacion->metodo_pago) }}</p>
         <p><strong>Descripción:</strong> {{ $donacion->descripcion ?? '—' }}</p>
-        <p><strong>Fecha:</strong> {{ $donacion->created_at->format('d/m/Y H:i') }}</p>
+        <p><strong>Fecha:</strong> {{ $donacion->created_at?->format('d/m/Y H:i') ?? '---' }}</p>
         <a href="{{ route('admin.donaciones.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1"></i>Volver
         </a>

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Mascota extends Model
 {
+    protected $table = 'mascotas';
+
     protected $fillable = [
         'nombre', 'especie', 'raza', 'edad', 'tamano', 'sexo',
         'descripcion', 'estado', 'foto', 'estado_salud', 'vacunado', 'esterilizado',

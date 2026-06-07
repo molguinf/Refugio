@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Adopcion extends Model
 {
+    protected $table = 'adopciones';
+
     protected $fillable = [
         'user_id', 'mascota_id', 'estado', 'motivo', 'observaciones',
         'tiene_espacio', 'tiene_otros_animales', 'experiencia_previa',

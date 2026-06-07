@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Evento extends Model
 {
+    protected $table = 'eventos';
+
     protected $fillable = [
         'titulo', 'descripcion', 'fecha', 'hora', 'lugar',
         'cupos', 'imagen', 'estado', 'user_id',
